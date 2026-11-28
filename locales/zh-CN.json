@@ -1,0 +1,5 @@
+{
+  "name": "Kimi Code",
+  "description": "把本机安装的 Kimi Code（kimi acp）作为执行引擎，在 Cindy 里运行任务。",
+  "whenToUse": "使用本机 Kimi Code 命令行运行 Cindy 任务时使用。"
+}

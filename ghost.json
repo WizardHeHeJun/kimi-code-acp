@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 3,
+  "id": "kimi-code-acp",
+  "name": "Kimi Code",
+  "description": "Run Cindy tasks with the local Kimi Code CLI (kimi acp).",
+  "whenToUse": "Use when running Cindy tasks with Kimi Code through the local kimi CLI.",
+  "version": "0.1.0",
+  "minCindyVersion": "0.1.148",
+  "icon": "assets/icon.png",
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json"
+  },
+  "entry": "main.js",
+  "launch": "resident",
+  "settingsHtml": "settings.html",
+  "node": {
+    "entry": "node/worker.cjs",
+    "protocol": "json-rpc-stdio",
+    "lifecycle": "on-demand",
+    "idleTimeoutSeconds": 30,
+    "entries": [
+      "node/kimi-acp.cjs"
+    ]
+  },
+  "harnesses": [
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "description": "Runs tasks with the Kimi Code CLI (kimi acp) installed on this computer.",
+      "protocol": "acp",
+      "entry": "node/kimi-acp.cjs",
+      "locales": {
+        "zh-CN": {
+          "name": "Kimi Code",
+          "description": "使用本机安装的 Kimi Code 命令行（kimi acp）运行任务。"
+        }
+      }
+    }
+  ]
+}
