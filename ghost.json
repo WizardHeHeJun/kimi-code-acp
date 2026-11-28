@@ -4,7 +4,7 @@
   "name": "Kimi Code",
   "description": "Run Cindy tasks with the local Kimi Code CLI (kimi acp).",
   "whenToUse": "Use when running Cindy tasks with Kimi Code through the local kimi CLI.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minCindyVersion": "0.1.148",
   "icon": "assets/icon.png",
   "locales": {

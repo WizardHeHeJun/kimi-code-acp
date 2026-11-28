@@ -9,9 +9,27 @@ const os = require('node:os');
 const readline = require('node:readline');
 const { execFileSync } = require('node:child_process');
 const { resolveKimi, spawnKimi, killTree } = require('./resolve-kimi.cjs');
+const { readUsage } = require('./usage.cjs');
 
 const VALID_EFFORTS = new Set(['minimal', 'low', 'medium', 'high', 'xhigh', 'max']);
 const VALID_MODES = new Set(['default', 'acceptEdits', 'auto', 'plan']);
+const USAGE_TTL_MS = 30_000;
+
+let usageCache = { at: 0, value: null };
+
+async function usageSnapshot() {
+  const now = Date.now();
+  if (usageCache.at > 0 && now - usageCache.at < USAGE_TTL_MS) return usageCache.value;
+  let value = null;
+  try {
+    value = await readUsage();
+  } catch (err) {
+    process.stderr.write(`[kimi-usage] ${err && err.message ? err.message : err}\n`);
+    value = null;
+  }
+  usageCache = { at: Date.now(), value };
+  return value;
+}
 
 function reply(msg) {
   process.stdout.write(JSON.stringify(msg) + '\n');
@@ -257,6 +275,11 @@ readline.createInterface({ input: process.stdin }).on('line', async (line) => {
     if (req.method === 'detect') {
       const result = await detect();
       reply({ jsonrpc: '2.0', id, result });
+      return;
+    }
+    if (req.method === 'usage') {
+      const result = await usageSnapshot();
+      reply({ jsonrpc: '2.0', id, result: result || null });
       return;
     }
     reply({

@@ -8,6 +8,7 @@ A Cindy execution engine (`harnesses`) plugin that connects your locally install
 - Automatic detection of local Kimi Code CLI version, available models, thinking levels (`low` / `high` / `max`), and permission modes (`default` / `plan` / `auto`)
 - Reuses your existing local Kimi Code login (`~/.kimi-code/config.toml`)
 - Clean Light/Dark adaptive settings page with one-click re-check
+- **Account usage reporting** (`reportsUsage`): refreshes the local Kimi Code OAuth token when needed and reads `GET /coding/v1/usages` (5h / 7d / monthly limits + booster wallet). Accounts without a paid quota (e.g. Free) legitimately return no windows, so Cindy shows nothing for them.
 
 ## Requirements
 
